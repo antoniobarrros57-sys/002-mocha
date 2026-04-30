@@ -1,0 +1,120 @@
+/*            ############                     */
+/*            ###Colors###                     */
+/*            ############                     */
+
+* {
+    font: "JetBrainsMono Nerd Font 11";
+    background-color: transparent;
+
+    bg:            #161826;
+    bg-alt:        #1e2030;
+    fg:            #e0e2ee;
+    accent:        #8da0e8;
+    text-main:     #9497ae;
+    text-dim:      #5a5d72;
+}
+
+/*            #############                     */
+/*            ###Windows###                     */
+/*            #############                     */
+
+window {
+    background-color: @bg;
+    border: 1px;
+    border-color: @accent;
+    border-radius: 12px;
+    padding: 14px;
+    width: 520px;
+    show: false;
+}
+
+mode {
+    enabled: false;
+}
+
+mode-switcher {
+    enabled: false;
+}
+
+
+/*            ##################                     */
+/*            ####Search-Bar####                     */
+/*            ##################                     */
+
+
+textbox {
+    background-color: transparent;
+}
+
+inputbar {
+    background-color: transparent;
+    border: 0px;
+    padding: 10px;
+    children: [ prompt, entry ];
+    spacing: 0px;
+}
+
+inputbar { children: [ prompt, entry ]; }
+
+prompt {
+    text-color: @accent;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    text-color: @fg;
+    placeholder: "󰍉 Procurar app...";
+    background-color: transparent;
+}
+
+
+/*            #####################                     */
+/*            ####Elements/Body####                     */
+/*            #####################                     */
+
+
+element {
+    background-color: @bg;
+    text-color: @text-main;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+element-icon {
+    size: 32px;
+    scale: 1.0;
+    background-color: transparent;
+    margin: 0 10px 0 0;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+}
+
+element selected.normal {
+    background-color: @accent;
+}
+
+
+/*      ##########      */
+/*      ###Body###      */
+/*      ##########      */
+
+
+mainbox {
+    background-color: transparent;
+}
+
+listview {
+    background-color: transparent;
+    spacing: 8px;
+    margin: 12px 0 0 0;
+    lines: 8;
+}
+
+scrollbar {
+    width: 6px;
+    handle-color: @accent;
+    border-radius: 4px;
+}

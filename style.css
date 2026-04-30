@@ -1,0 +1,50 @@
+@define-color bg-bar    rgba(22, 24, 38, 0.92);
+@define-color bg-hover  rgba(255, 255, 255, 0.08);
+@define-color bg-active rgba(101, 116, 205, 0.20);
+@define-color accent     #8da0e8;
+@define-color accent-dim rgba(101, 116, 205, 0.35);
+@define-color text-pri   #e0e2ee;
+@define-color text-sec   #9497ae;
+@define-color text-dim   #5a5d72;
+@define-color green  #4caf83;
+@define-color amber  #e8a04a;
+@define-color red    #e05252;
+@define-color separator rgba(255, 255, 255, 0.07);
+
+* { border: none; border-radius: 0; font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif; font-size: 13px; min-height: 0; }
+
+window#waybar { background: @bg-bar; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; color: @text-pri; }
+
+tooltip { background: rgba(22,24,38,0.98); border: 1px solid rgba(255,255,255,0.10); border-radius: 8px; color: @text-pri; padding: 6px 10px; }
+
+#clock { color: @text-pri; font-weight: 600; font-size: 12.5px; padding: 0 14px; border-radius: 10px; transition: background 0.15s; }
+#clock:hover { background: @bg-hover; }
+
+#workspaces { padding: 0 4px; }
+#workspaces button { background: transparent; color: @text-dim; border-radius: 7px; padding: 2px 8px; min-width: 28px; font-weight: 600; font-size: 12px; transition: all 0.15s; border: 1px solid transparent; }
+#workspaces button:hover { background: @bg-hover; color: @text-sec; }
+#workspaces button.active { background: @bg-active; color: @accent; border-color: @accent-dim; }
+#workspaces button.occupied { color: @text-sec; }
+#workspaces button.urgent { background: rgba(224,82,82,0.20); color: @red; border-color: rgba(224,82,82,0.35); }
+
+#window { color: @text-sec; font-size: 12.5px; padding: 0 12px; }
+
+#custom-separator { color: @separator; font-size: 16px; padding: 0 2px; }
+
+#pulseaudio, #cpu, #memory, #network, #battery, #keyboard-state, #tray { background: transparent; color: @text-sec; padding: 0 10px; border-radius: 8px; transition: background 0.15s, color 0.15s; }
+#pulseaudio:hover, #cpu:hover, #memory:hover, #network:hover, #battery:hover { background: @bg-hover; color: @text-pri; }
+
+#pulseaudio.muted { color: @text-dim; }
+#cpu.warning, #memory.warning { color: @amber; }
+#cpu.critical, #memory.critical { color: @red; }
+#network.disconnected { color: @text-dim; }
+
+#battery { color: @green; font-weight: 500; }
+#battery.warning:not(.charging) { color: @amber; }
+#battery.critical:not(.charging) { color: @red; animation: blink 1s linear infinite; }
+#battery.charging, #battery.plugged { color: @green; }
+@keyframes blink { to { color: rgba(224,82,82,0.4); } }
+
+#keyboard-state { color: @text-dim; font-size: 11px; padding: 0 8px; }
+#keyboard-state > label.locked { color: @amber; }
+#tray { padding: 0 8px 0 4px; }
